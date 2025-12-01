@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+:root{
+  --bg-900: #0b1220;
+  --bg-800: #0f1724;
+  --surface-800: #0e1724;
+  --surface-700: #111827;
+  --primary-500: #7c3aed; /* violet */
+  --accent-400: #06b6d4;
+  --muted-600: #0f1724;
+  --card: #0b1220;
+  --text-100: #f8fafc;
+  --muted-300: #94a3b8;
+}
+
+/* Use a direct background color instead of @apply to avoid PostCSS/Tailwind @apply issues */
+body {
+  background-color: var(--bg-900);
+  color: var(--text-100);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* App hero and top navigation to match the screenshot vibe */
+.app-hero {
+  background: linear-gradient(90deg, rgba(8,10,15,1) 0%, rgba(17,20,27,0.95) 100%);
+  color: var(--text-100);
+  padding: 40px 28px;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 44px;
+  line-height: 1.02;
+  font-weight: 700;
+  color: var(--text-100);
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-right { margin-left: auto }
+
+.nav-btn { background: rgba(255,255,255,0.04); color: var(--text-100); border: 1px solid rgba(255,255,255,0.06); padding: 8px 12px; border-radius: 8px }
+
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 18px;
+}
+
+/* Smooth transitions and hover */
+.btn, .nav-btn { transition: transform .12s ease, background .12s ease }
+.btn:hover, .nav-btn:hover { transform: translateY(-2px) }
+
+/* Small improvements to category panel and transaction visuals */
+.category-panel { transition: transform .12s ease, box-shadow .12s ease }
+.category-panel:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(2,6,23,0.08) }
+.transactions-list .p-2 { transition: box-shadow .12s ease, transform .12s ease }
+.transactions-list .p-2:hover { transform: translateX(4px); box-shadow: 0 6px 18px rgba(2,6,23,0.06) }
+
+/* Transactions list: vertical scroll, hide horizontal overflow to avoid drag transform creating wide scroll */
+.transactions-list {
+  max-height: 70vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px; /* room for scrollbar */
+}
+
+/* Make category panels visually distinct */
+.category-panel {
+  background: #f3f4f6; /* tailwind gray-100 */
+  padding: 12px;
+  border-radius: 12px;
+  min-height: 160px;
+}
+
+/* small utility for surface */
+.bg-surface { background-color: #F8FAFC }
+
+/* Header and card styling for a more colorful, modern look */
+.app-header {
+  background: linear-gradient(90deg,#111827 0%, #0f172a 100%);
+  color: white;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+  padding: 12px;
+}
+
+.btn-ghost {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+/* small responsive tweaks */
+@media (max-width: 768px) {
+  .transactions-list { max-height: 50vh }
+}
+
